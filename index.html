@@ -4,11 +4,21 @@
   <meta charset="UTF-8">
   <title>我的纯文本页面</title>
   html
-  <style>
-    p {
-      transform: scaleY(-1);
-    }
-  </style>
+<style>
+  p {
+    white-space: pre-wrap;
+  }
+  .updown {
+    display: inline-block;
+    transform: scaleY(-1);
+  }
+</style>
+<script>
+  const p = document.querySelector('p');
+  p.innerHTML = [...p.textContent].map(ch =>
+    ch === '\n' ? '<br>' : `<span class="updown">${ch}</span>`
+  ).join('');
+</script>
 </head>
 <body>
   <p>                                         止战之殇
